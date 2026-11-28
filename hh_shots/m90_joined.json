@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "7c710816-c953-4c76-97ed-b87ccb2df507",
+    "createdAt": "2026-11-28T06:43:14.443Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/m90_joined.png",
+      "sha256": "96a67f74fb358648ad7b02b40431f39e99d3b0f04cb86d1788ba455d1698c00d"
+    },
+    "requirements": {
+      "text": "1) 顶部状态提示文字是什么（如\"协同中 · 房主 xxx\"或协作者胶囊）？2) 画笔工具是否选中（画笔面板：颜色圆点+粗细滑块是否显示）？3) 画布上是否有红色笔迹？4) 顶栏按钮文字（协同/退出协同）？",
+      "sha256": "d4ba2928ab61651526da1e6327bed8992a42a452016686116ed609ad3072a516"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部状态栏",
+        "visual_evidence": "屏幕最上方显示时间、信号、电池等系统图标",
+        "component_candidates": [
+          {
+            "name": "StatusBar",
+            "confidence": 0.95,
+            "reason": "ArkUI 中用于显示系统状态栏信息的标准组件"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "应用标题栏",
+        "visual_evidence": "左上角显示“鸿绘”文字，右侧排列“退出协同”、“分享”、“打开”、“保存图片”等按钮",
+        "component_candidates": [
+          {
+            "name": "TitleBar",
+            "confidence": 0.9,
+            "reason": "包含标题文本和一系列操作按钮的顶部导航区域"
+          },
+          {
+            "name": "Row",
+            "confidence": 0.8,
+            "reason": "水平排列的容器，用于放置标题和按钮"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "协同状态提示",
+        "visual_evidence": "标题栏下方显示“协同中 · 房主 10.0.2.2”文本，以及“房主”、“画友”胶囊标签",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示状态文本信息"
+          },
+          {
+            "name": "Badge",
+            "confidence": 0.8,
+            "reason": "用于显示带有颜色标记的胶囊状状态标签"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "画布区域",
+        "visual_evidence": "屏幕中央显示的图片编辑区域，包含一条红色的斜线笔迹",
+        "component_candidates": [
+          {
+            "name": "Canvas",
+            "confidence": 0.95,
+            "reason": "用于绘制图形和笔迹的核心组件"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.8,
+            "reason": "作为背景或底图显示的图像组件"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "颜色选择器",
+        "visual_evidence": "底部工具栏上方的一排圆形颜色按钮，其中红色被选中（有白色外圈）",
+        "component_candidates": [
+          {
+            "name": "RadioGroup",
+            "confidence": 0.85,
+            "reason": "用于在多个颜色选项中单选一个"
+          },
+          {
+            "name": "Row",
+            "confidence": 0.8,
+            "reason": "水平排列颜色圆点的容器"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "粗细调节滑块",
+        "visual_evidence": "标有“粗细”文字，右侧显示数字“6”，中间为蓝色进度条和白色滑块",
+        "component_candidates": [
+          {
+            "name": "Slider",
+            "confidence": 0.95,
+            "reason": "用于调节数值大小的滑动条组件"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "不透明度调节滑块",
+        "visual_evidence": "标有“不透明度”文字，右侧显示“100%”，中间为蓝色进度条和白色滑块",
+        "component_candidates": [
+          {
+            "name": "Slider",
+            "confidence": 0.95,
+            "reason": "用于调节透明度数值的滑动条组件"
+          }
+        ]
+      },
+      {
+        "id": "component-8",
+        "name": "工具按钮栏",
+        "visual_evidence": "底部排列的“撤销”、“重做”、“旋转90°”、“水平翻转”、“垂直翻转”等按钮",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "用于触发特定编辑操作的按钮"
+          },
+          {
+            "name": "Flex",
+            "confidence": 0.8,
+            "reason": "用于自适应排列多个工具按钮的容器"
+          }
+        ]
+      },
+      {
+        "id": "component-9",
+        "name": "模式切换栏",
+        "visual_evidence": "最底部一行按钮，包括“选择”、“画笔”（高亮）、“橡皮”、“直线”、“矩形”、“圆形”",
+        "component_candidates": [
+          {
+            "name": "Tabs",
+            "confidence": 0.85,
+            "reason": "用于在不同工具模式间切换的选项卡栏"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.8,
+            "reason": "独立的模式切换按钮"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面处于深色模式（Dark Mode）。",
+      "当前选中的工具是“画笔”，颜色为红色，粗细为6，不透明度为100%。",
+      "画布上有一条明显的红色斜线，证实了画笔工具正在使用或已使用。",
+      "应用处于“协同编辑中”状态，且有明确的房主和画友标识。"
+    ],
+    "uncertainties": []
+  }
+}

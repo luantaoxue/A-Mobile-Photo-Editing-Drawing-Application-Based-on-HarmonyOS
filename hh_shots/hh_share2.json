@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "b8b8d99e-9b15-4a5a-831a-d7d14add139b",
+    "createdAt": "2026-11-28T07:14:36.893Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_share2.png",
+      "sha256": "b3c7658e608d1e3febaab21d1fe3969fc42bbdd41cd5187e0724c5f84717735a"
+    },
+    "requirements": {
+      "text": "房主点了“分享”按钮（正确位置 568,211）。当前界面：1) 是否弹出了系统分享面板（底部弹窗，含应用图标）？2) 面板里有哪些分享目标？3) 还是错误提示？",
+      "sha256": "6af1022973ecd55dc8036bf0fa41de18d1ce07a632154ddf35745ac7f3cbdc6a"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕顶部包含标题“鸿绘”以及“退出协同”、“分享”、“打开”、“保存图片”等按钮的区域。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列标题和多个操作按钮。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "用于实现“分享”、“打开”等点击交互功能。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "状态指示器",
+        "visual_evidence": "显示“房主（房主）”和“画友”的标签，带有红蓝圆点。",
+        "component_candidates": [
+          {
+            "name": "Badge",
+            "confidence": 0.8,
+            "reason": "用于显示状态标记（如红点/蓝点）和文本标签。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示角色名称文本。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "画布区域",
+        "visual_evidence": "屏幕中央的大片黑色区域，显示有缩略图和绘图内容。",
+        "component_candidates": [
+          {
+            "name": "Canvas",
+            "confidence": 0.9,
+            "reason": "用于绘制图形和显示图像内容。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.8,
+            "reason": "用于显示已保存或预览的图片。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "颜色选择器",
+        "visual_evidence": "一排不同颜色的圆形图标（白、黑、红、橙等）。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列颜色选项。"
+          },
+          {
+            "name": "Radio",
+            "confidence": 0.7,
+            "reason": "圆形选中状态类似单选框，用于互斥选择颜色。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "粗细调节滑块",
+        "visual_evidence": "标有“粗细”文字，右侧有数字“6”，中间有蓝色进度条和白色滑块。",
+        "component_candidates": [
+          {
+            "name": "Slider",
+            "confidence": 0.95,
+            "reason": "典型的滑块组件，用于调节数值大小。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示标签“粗细”和数值“6”。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "不透明度调节滑块",
+        "visual_evidence": "标有“不透明度”文字，右侧有“100%”，中间有蓝色进度条。",
+        "component_candidates": [
+          {
+            "name": "Slider",
+            "confidence": 0.95,
+            "reason": "用于调节透明度百分比。"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "工具栏按钮组",
+        "visual_evidence": "底部排列的“撤销”、“重做”、“旋转90°”、“画笔”、“橡皮”等胶囊状按钮。",
+        "component_candidates": [
+          {
+            "name": "Flex",
+            "confidence": 0.9,
+            "reason": "用于自适应排列多个工具按钮，支持换行。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "用于实现具体的工具选择功能，如“画笔”、“橡皮”。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面未显示系统分享面板，当前处于绘图应用的编辑界面。",
+      "顶部存在“分享”按钮，但点击后并未在截图中展示分享弹窗。"
+    ],
+    "uncertainties": [
+      "无法确定颜色选择器具体是使用 RadioGroup 还是自定义的 Row 布局实现。",
+      "无法确定画布区域是否使用了特定的绘图组件库还是原生 Canvas。"
+    ]
+  }
+}

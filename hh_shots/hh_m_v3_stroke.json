@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "e6d2d7f7-d926-4b61-b223-cbfbdd410dc4",
+    "createdAt": "2026-11-28T10:37:21.176Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_m_v3_stroke.jpeg",
+      "sha256": "e2b13518265a0f2fcbd065b7736f419df5c3120025db27a99785ea02838e1626"
+    },
+    "requirements": {
+      "text": "兔子照片上是否画了一条笔画/线条？描述它的颜色、位置（从哪里到哪里）、形状（直线/斜线）。底部工具栏当前选中的是哪个工具？",
+      "sha256": "a1f8e9a34563d05f0f573ddd6c76411f3eb9986917d61c0018ae20b27b7d6a76"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕顶部包含应用标题'鸿绘'、'退出协同'、'分享'、'打开'按钮以及蓝色的'保存图片'按钮。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列顶部的标题和多个操作按钮。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于实现'退出协同'、'分享'、'保存图片'等点击交互功能。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "状态指示器",
+        "visual_evidence": "导航栏下方显示'协同中'、'房主'、'画友'等状态标签，带有红蓝圆点。",
+        "component_candidates": [
+          {
+            "name": "Badge",
+            "confidence": 0.8,
+            "reason": "用于显示带有状态点（红/蓝圆点）的文本标签。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示具体的状态文本信息。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "画布区域",
+        "visual_evidence": "屏幕中央显示兔子图片，图片上有一条红色的斜线。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.95,
+            "reason": "用于展示底层的兔子照片。"
+          },
+          {
+            "name": "Canvas",
+            "confidence": 0.9,
+            "reason": "用于在图片上层绘制红色的线条。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "颜色选择器",
+        "visual_evidence": "图片下方有一排圆形的颜色选项，其中红色被选中（有白色边框）。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列颜色选项。"
+          },
+          {
+            "name": "Radio",
+            "confidence": 0.8,
+            "reason": "圆形选项表现出单选互斥的特性，选中态明显。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "粗细调节滑块",
+        "visual_evidence": "显示'粗细'文字，右侧有数字'6'，中间是带有白色滑块的蓝色进度条。",
+        "component_candidates": [
+          {
+            "name": "Slider",
+            "confidence": 0.95,
+            "reason": "典型的滑块组件，用于调节数值（线条粗细）。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示标签'粗细'和数值'6'。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "不透明度调节滑块",
+        "visual_evidence": "显示'不透明度'文字，右侧有'100%'，中间是带有白色滑块的蓝色进度条。",
+        "component_candidates": [
+          {
+            "name": "Slider",
+            "confidence": 0.95,
+            "reason": "用于调节不透明度百分比。"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "功能按钮栏",
+        "visual_evidence": "底部包含'撤销'、'重做'、'旋转90°'、'水平翻转'等灰色胶囊状按钮。",
+        "component_candidates": [
+          {
+            "name": "Flex",
+            "confidence": 0.9,
+            "reason": "用于多行或多列自适应排列功能按钮。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于实现具体的编辑操作功能。"
+          }
+        ]
+      },
+      {
+        "id": "component-8",
+        "name": "工具切换栏",
+        "visual_evidence": "最底部包含'选择'、'画笔'（蓝色高亮）、'橡皮'、'直线'等工具选项。",
+        "component_candidates": [
+          {
+            "name": "Tabs",
+            "confidence": 0.85,
+            "reason": "用于在不同工具模式之间进行切换，当前'画笔'处于选中状态。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "作为具体的工具选项入口。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面是一个典型的图片编辑或协同绘图应用。",
+      "底部工具栏当前选中的是'画笔'工具，表现为蓝色背景高亮。",
+      "兔子照片上画了一条红色的直线，从兔子背部左侧斜向延伸至头部右侧。"
+    ],
+    "uncertainties": []
+  }
+}

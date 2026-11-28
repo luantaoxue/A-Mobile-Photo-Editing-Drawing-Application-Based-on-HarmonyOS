@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "a93e8ebb-e4ef-4f96-b094-b75ae899c41c",
+    "createdAt": "2026-11-28T06:26:26.032Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/m90_crop_top.png",
+      "sha256": "d288a58a4c24df17fb1b52cbfb7dde9147ca62f7883fe0466d3034c278736b0d"
+    },
+    "requirements": {
+      "text": "这是截图上部区域（原图 y 偏移 250）。找到白色图片选择器面板：1) 面板左上角和右下角的像素坐标（在原图 1280x2832 坐标系里，即裁剪图坐标+y=250）；2) 面板顶部\"所有图片/所有相册\"标签的坐标；3) X 关闭按钮的精确中心坐标；4) 面板内可见的其他按钮及其坐标。",
+      "sha256": "4b991fe0414aa21e068a9a21f9adee165725a7439fb39499f5709747c4fc1774"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 1100
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "所有图片",
+        "visual_evidence": "顶部左侧的白色圆角矩形标签，文字为“所有图片”，处于选中状态。",
+        "component_candidates": [
+          {
+            "name": "Tabs",
+            "confidence": 0.9,
+            "reason": "该区域表现为分段控制器或标签页切换器，用于在“所有图片”和“所有相册”之间切换，符合 Tabs 组件的视觉特征。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "所有相册",
+        "visual_evidence": "顶部右侧的灰色圆角矩形标签，文字为“所有相册”，处于未选中状态。",
+        "component_candidates": [
+          {
+            "name": "Tabs",
+            "confidence": 0.9,
+            "reason": "与“所有图片”共同构成 Tab 切换栏的一部分。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "关闭按钮",
+        "visual_evidence": "面板右上角的圆形背景内包含一个“X”符号的图标。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "标准的关闭操作入口，通常实现为带有图标的 Button 组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "安全访问图库提示",
+        "visual_evidence": "包含盾牌图标、标题“安全访问图库”、说明文字以及蓝色“进一步了解”链接的灰色背景区域。",
+        "component_candidates": [
+          {
+            "name": "Alert",
+            "confidence": 0.85,
+            "reason": "用于展示系统权限或重要提示信息，包含图标、文本和操作链接，符合 Alert 或 Banner 组件的特征。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "拍照",
+        "visual_evidence": "左侧包含相机图标和“拍照”文字的灰色方块区域。",
+        "component_candidates": [
+          {
+            "name": "GridItem",
+            "confidence": 0.9,
+            "reason": "在图片选择器中，这通常是一个网格布局中的单项，点击可触发拍照功能，符合 GridItem 或 ListItem 的特征。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "进一步了解",
+        "visual_evidence": "提示框右下角的蓝色文本“进一步了解”。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "表现为可点击的超链接文本，通常由 Text 组件配合 onClick 事件实现。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面显示为一个模态弹窗（Modal）或半屏浮层（HalfPageDialog），用于选择图片或视频。",
+      "顶部包含状态栏信息（时间、电量等），表明这是在一个模拟环境或真机截图中。"
+    ],
+    "uncertainties": []
+  }
+}

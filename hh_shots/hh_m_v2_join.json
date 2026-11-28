@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "01b00ccc-fc3e-43e6-9e1e-aaf611471f7d",
+    "createdAt": "2026-11-28T10:11:57.920Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_m_v2_join.jpeg",
+      "sha256": "d95905627c71607c750a6e701457a7657094fbbfc8b22f64d83e21ff70c44ed7"
+    },
+    "requirements": {
+      "text": "这是协同图片编辑器成员端刚加入房间后的截图，画布应显示房主的照片（黑色兔子在蓝色笼子里，横向）。请精确回答：1) 照片是否完整、连续地显示（没有任何切片/条带/错位块/灰色区域/拼接痕迹）？2) 照片内容描述（物体/颜色/方向）。3) 顶部状态（协同状态文本/徽章）。4) 画布上除了兔子照片还有什么？",
+      "sha256": "4e7db53fd1cda0af8eea6a51688cc7d9bc1c901d5207dde906412eeb47cdecc1"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕顶部包含应用标题“鸿绘”、功能按钮（退出协同、分享、打开、保存图片）以及状态指示（协同中、房主信息）的区域。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列标题、按钮和状态标签。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "用于实现“退出协同”、“分享”、“打开”和“保存图片”等交互操作。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示标题“鸿绘”及状态文本。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "画布区域",
+        "visual_evidence": "屏幕中央占据主要面积的黑色背景区域，显示了一张黑色兔子在蓝色笼子里的照片。",
+        "component_candidates": [
+          {
+            "name": "Canvas",
+            "confidence": 0.95,
+            "reason": "作为协同编辑的核心区域，用于绘制和显示图像内容。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.9,
+            "reason": "用于加载和显示房主上传的兔子照片。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "底部工具栏",
+        "visual_evidence": "屏幕底部包含缩放比例（100%）、状态文本（协同编辑中）以及两排功能按钮（撤销/重做/旋转/翻转，选择/画笔/橡皮/形状等）。",
+        "component_candidates": [
+          {
+            "name": "Column",
+            "confidence": 0.9,
+            "reason": "用于垂直排列工具栏的状态信息和按钮组。"
+          },
+          {
+            "name": "Flex",
+            "confidence": 0.9,
+            "reason": "用于水平排列多个工具按钮，支持滚动或自适应布局。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "用于实现具体的编辑工具选择，如“画笔”、“橡皮”、“矩形”等。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面采用深色模式（Dark Mode）。",
+      "布局结构清晰，分为顶部操作区、中部画布区和底部工具区。",
+      "画布中的照片显示完整，无明显的切片或错位痕迹。"
+    ],
+    "uncertainties": []
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "985bc003-3da4-42a3-ae63-25f0b7399e06",
+    "createdAt": "2026-11-28T06:20:15.242Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/m90_now.png",
+      "sha256": "b59565e1a83b574ef1308e5106fe62e64e39d85ccf91760d539adf6ba1b4e47d"
+    },
+    "requirements": {
+      "text": "描述当前界面完整状态：顶部按钮、是否有弹窗或对话框、画布内容、底部工具栏",
+      "sha256": "37f3b91f2a3dffb3bab16a16f559e9c0b37a6272ebe47275e0fbdc6f3e49bb13"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部标签切换栏",
+        "visual_evidence": "顶部包含'所有图片'和'所有相册'两个选项，当前选中'所有图片'，右侧有关闭按钮",
+        "component_candidates": [
+          {
+            "name": "Tabs",
+            "confidence": 0.9,
+            "reason": "用于在'所有图片'和'所有相册'之间切换，符合标签页导航模式"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "搜索框",
+        "visual_evidence": "显示搜索图标、输入文本'PC_test画友10.0.2.2'及清除按钮",
+        "component_candidates": [
+          {
+            "name": "Search",
+            "confidence": 0.95,
+            "reason": "标准搜索组件，包含搜索图标、输入区域和清除按钮"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "安全访问图库提示卡片",
+        "visual_evidence": "包含图标、标题'安全访问图库'、说明文字及'进一步了解'链接，右侧有关闭按钮",
+        "component_candidates": [
+          {
+            "name": "Card",
+            "confidence": 0.85,
+            "reason": "具有卡片样式布局，包含图标、文本和可点击链接"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "空状态提示",
+        "visual_evidence": "中央显示搜索无结果的插图及文字说明'没有“PC_test画友10.0.2.2”的搜索结果...'",
+        "component_candidates": [
+          {
+            "name": "EmptyView",
+            "confidence": 0.9,
+            "reason": "标准空状态组件，用于展示无搜索结果时的提示信息和插图"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面为图片选择器或图库搜索界面",
+      "当前搜索无结果，显示空状态",
+      "存在权限提示卡片，说明应用仅可访问选定内容"
+    ],
+    "uncertainties": []
+  }
+}

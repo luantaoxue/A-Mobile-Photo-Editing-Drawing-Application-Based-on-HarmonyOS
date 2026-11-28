@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "acf33cb2-62b5-488c-b783-c817984bc9f4",
+    "createdAt": "2026-11-28T08:22:13.135Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_joined4.png",
+      "sha256": "ffce6d94bd8d00b5fe7669f4eb0dff1c5465f880bf1831a28d68e66b26041c36"
+    },
+    "requirements": {
+      "text": "房主端截图。确认：1) 顶栏是否有“退出协同”按钮？2) 画布上方是否有房间信息（如 192.168.76.9:8899 或 IP 文本）？3) 是否显示两个成员徽章（“房主”和“画友”，带彩色圆点）？4) 状态提示文字是什么（如“协同编辑中”）？",
+      "sha256": "05db46eaf8530fd121513a31d36314667abf6c2b7ac29bbad9cbab40a65c0601"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕顶部包含应用标题“鸿绘”、多个操作按钮（退出协同、分享、打开、保存图片）以及房间信息文本。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列标题、按钮组和房间信息。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "顶部的“退出协同”、“分享”、“打开”和“保存图片”均为明显的按钮组件。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示“鸿绘”标题和“房间 192.168.76.9:8899”文本。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "成员状态指示器",
+        "visual_evidence": "在房间信息右侧，显示有红色圆点配文字“房主（房主）”和蓝色圆点配文字“画友”的标签。",
+        "component_candidates": [
+          {
+            "name": "Badge",
+            "confidence": 0.85,
+            "reason": "带有彩色圆点（状态点）和文本的标签，符合 Badge 组件特征。"
+          },
+          {
+            "name": "Row",
+            "confidence": 0.8,
+            "reason": "圆点和文字通常通过 Row 布局组合在一起。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "画布区域",
+        "visual_evidence": "屏幕中央占据大部分区域，显示一张兔子的图片，这是协同编辑的主要内容区域。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.95,
+            "reason": "显示具体的图片内容。"
+          },
+          {
+            "name": "Canvas",
+            "confidence": 0.8,
+            "reason": "作为绘图应用的核心，底层通常是 Canvas 组件用于绘制。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "底部状态栏",
+        "visual_evidence": "图片下方显示“100%”缩放比例和“协同编辑中”的状态提示文字。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示状态文本信息。"
+          },
+          {
+            "name": "Row",
+            "confidence": 0.85,
+            "reason": "用于水平排列缩放比例和状态文字。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "工具栏",
+        "visual_evidence": "屏幕底部包含两排按钮，第一排为“撤销”、“重做”、“旋转90°”等操作，第二排为“选择”、“画笔”、“橡皮”等绘图工具。",
+        "component_candidates": [
+          {
+            "name": "Flex",
+            "confidence": 0.9,
+            "reason": "按钮数量较多且需要自动换行或均匀分布，Flex 布局非常适合。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "底部的“选择”、“画笔”、“矩形”等均为功能按钮。"
+          },
+          {
+            "name": "Scroll",
+            "confidence": 0.7,
+            "reason": "如果工具栏按钮过多超出屏幕宽度，可能会使用横向滚动容器。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面整体采用深色模式（Dark Mode）。",
+      "布局结构清晰，分为顶部导航、中间内容区、底部状态提示和底部工具栏四个主要部分。",
+      "确认存在“退出协同”按钮、房间IP地址文本、两个成员徽章（房主/画友）以及“协同编辑中”的状态提示。"
+    ],
+    "uncertainties": []
+  }
+}

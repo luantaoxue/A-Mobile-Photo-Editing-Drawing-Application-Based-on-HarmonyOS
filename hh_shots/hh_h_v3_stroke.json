@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "0b8deaa6-f66d-4a92-8e22-a634107ef8a3",
+    "createdAt": "2026-11-28T10:37:27.549Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_h_v3_stroke.jpeg",
+      "sha256": "6999f6bade4562f0446c4159b1493d47380c7d93e5607661c2e4f6aef1ec88e6"
+    },
+    "requirements": {
+      "text": "兔子照片上是否画了一条笔画/线条？描述它的颜色、位置（从哪里到哪里）、形状（直线/斜线）。这是房主端画面，画布上有没有出现成员画的笔迹？",
+      "sha256": "64c9923360014e7692f8ef0dcacb4c1d0cd8342ed853e0eb420e7206fe7841af"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕顶部包含应用标题“鸿绘”、操作按钮（退出协同、分享、打开）以及一个蓝色的“保存图片”按钮。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列标题和多个操作按钮。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "对应“退出协同”、“分享”、“打开”和“保存图片”等可点击元素。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "状态指示器",
+        "visual_evidence": "导航栏下方显示房间信息，以及带有红点和蓝点的“房主”和“画友”标签。",
+        "component_candidates": [
+          {
+            "name": "Badge",
+            "confidence": 0.85,
+            "reason": "用于显示红/蓝圆点状态指示。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示房间号和角色名称。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "画布区域",
+        "visual_evidence": "屏幕中央显示一张兔子照片，照片上叠加了一条红色的斜线。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.95,
+            "reason": "用于显示底层的兔子照片。"
+          },
+          {
+            "name": "Canvas",
+            "confidence": 0.9,
+            "reason": "用于绘制覆盖在图片上的红色线条（笔迹）。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "底部工具栏",
+        "visual_evidence": "屏幕底部包含两排功能按钮，如“撤销”、“重做”、“旋转”、“画笔”、“直线”等。",
+        "component_candidates": [
+          {
+            "name": "Column",
+            "confidence": 0.9,
+            "reason": "用于垂直排列多行工具按钮。"
+          },
+          {
+            "name": "Flex",
+            "confidence": 0.85,
+            "reason": "用于在一行内灵活排列多个工具按钮（如旋转、翻转等）。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "对应底部的所有操作选项，如“选择”、“画笔”等。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面是一个图片协同编辑应用，包含顶部控制区、中间画布区和底部工具区。",
+      "画布上确实存在一条红色的斜线，从兔子背部左侧延伸至右侧眼部附近，形状为直线。",
+      "底部工具栏显示当前处于“协同编辑中”状态，且选中了“选择”工具（高亮显示）。"
+    ],
+    "uncertainties": []
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "cb9cd1d8-3838-4970-bd5f-a224afc06f2f",
+    "createdAt": "2026-11-28T10:27:23.866Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_m_tap.jpeg",
+      "sha256": "78f99794534a49420e646c5a26aa97add5c6bf8e737ec569d8a9aba393866161"
+    },
+    "requirements": {
+      "text": "屏幕上是否出现了\"多人协同编辑\"对话框（含昵称输入框、创建房间/加入房间按钮）？还是仍是普通编辑器界面？描述当前完整界面状态。",
+      "sha256": "e21aa000214c235826f4bf7f4ada943c373d23df28b5523b25d7cb6ff4f124c5"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "联系人",
+        "visual_evidence": "屏幕左上角显示一个蓝色背景、白色人像轮廓的图标，下方有文字标签“联系人”。",
+        "component_candidates": [
+          {
+            "name": "GridItem",
+            "confidence": 0.9,
+            "reason": "该元素是桌面网格布局中的一个独立应用图标单元，通常由 GridItem 包裹。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.8,
+            "reason": "图标本身是一个图像资源，在 ArkUI 中通常使用 Image 组件渲染。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "鸿绘",
+        "visual_evidence": "屏幕上方中间位置显示一个蓝色背景、白色四格方块图标的元素，下方有文字标签“鸿绘”。",
+        "component_candidates": [
+          {
+            "name": "GridItem",
+            "confidence": 0.9,
+            "reason": "与联系人图标类似，这是桌面网格布局中的一个应用入口单元。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.8,
+            "reason": "图标部分由图像组件渲染。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "电话",
+        "visual_evidence": "屏幕底部 Dock 栏左侧显示一个绿色背景、白色电话听筒图标的元素。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.9,
+            "reason": "这是一个典型的图标展示，使用 Image 组件。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.7,
+            "reason": "作为可点击的应用启动器，它可能是一个 Button 组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "浏览器/网络",
+        "visual_evidence": "屏幕底部 Dock 栏右侧显示一个白色背景、蓝色球体连接图标的元素。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.9,
+            "reason": "图标展示，使用 Image 组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "状态栏",
+        "visual_evidence": "屏幕顶部显示时间“06:26”以及右侧的电池、信号、Wi-Fi 等图标。",
+        "component_candidates": [
+          {
+            "name": "StatusBar",
+            "confidence": 0.95,
+            "reason": "这是系统级的状态栏区域，ArkUI 中对应 StatusBar 组件或系统默认渲染区域。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "页面指示器",
+        "visual_evidence": "屏幕底部中央有三个小圆点，其中右侧一个为实心，表示当前页面位置。",
+        "component_candidates": [
+          {
+            "name": "Indicator",
+            "confidence": 0.9,
+            "reason": "这是典型的页面切换指示器，ArkUI 中对应 Indicator 组件。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "当前界面为手机主屏幕（Launcher），未出现任何“多人协同编辑”对话框、昵称输入框或房间创建/加入按钮。",
+      "界面处于普通编辑器界面之前的初始状态，即桌面环境。"
+    ],
+    "uncertainties": []
+  }
+}

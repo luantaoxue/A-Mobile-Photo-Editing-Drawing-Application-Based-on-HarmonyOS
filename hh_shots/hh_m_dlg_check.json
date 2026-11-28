@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "a42ef682-9924-40d2-840f-22601754fac3",
+    "createdAt": "2026-11-28T10:29:37.913Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_m_dlg_check.jpeg",
+      "sha256": "55a50615e8366d10a6e702e3897755a9ed8af2f2e2d84b5c36c91dba51227918"
+    },
+    "requirements": {
+      "text": "当前屏幕显示的是什么？A=桌面启动器；B=鸿绘编辑器界面（顶部按钮栏+兔子图片画布）；C=编辑器+弹出的\"多人协同编辑\"对话框（含昵称输入、创建房间/加入房间两个按钮）。请明确判断 A/B/C 并描述细节。",
+      "sha256": "703cda8f938056305266a54940d70b70133013c18bf4f5f00f3c0a606c45241e"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "多人协同编辑弹窗",
+        "visual_evidence": "屏幕中央显示的白色圆角矩形模态框，包含标题、输入框、按钮和说明文字。",
+        "component_candidates": [
+          {
+            "name": "Dialog",
+            "confidence": 0.95,
+            "reason": "该组件以模态形式覆盖在应用主界面之上，用于展示特定任务（协同编辑）的交互流程，符合 Dialog 组件的特征。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "你的昵称输入框",
+        "visual_evidence": "弹窗内标题下方的灰色圆角矩形区域，显示占位符文本“你的昵称”。",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 0.9,
+            "reason": "用于接收用户输入的文本字段，视觉上表现为带有占位符的输入区域。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "创建房间按钮",
+        "visual_evidence": "输入框下方左侧的蓝色圆角按钮，文字为“创建房间”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "标准的可点击操作控件，具有明显的背景色和文本标签，用于触发创建房间动作。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "加入房间按钮",
+        "visual_evidence": "输入框下方右侧的深灰色圆角按钮，文字为“加入房间”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "标准的可点击操作控件，用于触发加入房间动作。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "取消按钮",
+        "visual_evidence": "弹窗底部左侧的深灰色圆角按钮，文字为“取消”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于取消当前操作或关闭弹窗的标准按钮控件。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "创建按钮",
+        "visual_evidence": "弹窗底部右侧的蓝色圆角按钮，文字为“创建”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于确认并执行创建操作的标准按钮控件。"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕最上方黑色背景区域，包含“鸿绘”标题及“协同”、“分享”、“打开”、“保存图片”等按钮。",
+        "component_candidates": [
+          {
+            "name": "TitleBar",
+            "confidence": 0.8,
+            "reason": "位于应用顶部，包含应用名称和功能操作按钮，符合标题栏的布局特征。"
+          }
+        ]
+      },
+      {
+        "id": "component-8",
+        "name": "底部工具栏",
+        "visual_evidence": "屏幕底部黑色背景区域，包含“撤销”、“重做”、“旋转90°”、“选择”、“画笔”等工具按钮。",
+        "component_candidates": [
+          {
+            "name": "Toolbar",
+            "confidence": 0.85,
+            "reason": "位于应用底部，提供一系列绘图和编辑工具的操作入口，符合工具栏的布局特征。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "当前界面为“鸿绘”应用的编辑器界面，并弹出了“多人协同编辑”对话框。",
+      "界面包含顶部导航栏、中间画布区域（被弹窗遮挡）、底部工具栏以及居中的协同编辑弹窗。"
+    ],
+    "uncertainties": []
+  }
+}

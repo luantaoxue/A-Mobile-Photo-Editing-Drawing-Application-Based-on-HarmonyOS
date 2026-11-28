@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "7911d387-1385-4453-be73-e85ee42639df",
+    "createdAt": "2026-11-28T08:18:57.264Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/m90_ip_zoom.png",
+      "sha256": "ff1cbdd52d98d6ecb3307512b10b9e01ad497d40d831666fc896f1a4fd44f202"
+    },
+    "requirements": {
+      "text": "这是成员协同对话框中部区域放大图（原截图 y1350-1850 区域）。从上到下逐个列出：1) 每个圆角矩形输入框内的完整文字（精确读出）；2) 灰色提示小字内容；3) 有没有输入光标？4) 有没有“10.0.2.2”字样？",
+      "sha256": "5d202e5936095b433a1756adcd855de6fe8d29c472d18b9f56b8159831ad4118"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 900,
+      "height": 500
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "房主 IP 输入框",
+        "visual_evidence": "顶部圆角矩形区域，内部显示灰色提示文字“房主 IP（如 192.168.1.100）”，背景为浅灰色，具有典型的输入框视觉特征。",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 0.95,
+            "reason": "用于输入 IP 地址的文本输入控件，通常带有占位符提示。"
+          },
+          {
+            "name": "TextField",
+            "confidence": 0.85,
+            "reason": "ArkUI 中用于单行文本输入的组件，符合 IP 地址输入场景。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "连接说明文本",
+        "visual_evidence": "输入框下方的灰色多行文本，内容为“真机需与房主同一 Wi-Fi; DevEco 模拟器间需先在宿主机对建房模拟器执行 hdc fport tcp:8899 tcp:8899, IP 填 10.0.2.2”。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于展示静态说明信息的文本组件，支持多行显示和灰色样式。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "取消按钮",
+        "visual_evidence": "左下角可见的黑色圆角矩形按钮，部分显示文字“取消”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "标准的操作按钮，用于取消当前操作。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "加入按钮",
+        "visual_evidence": "右下角可见的蓝色圆角矩形按钮，部分显示文字“加入”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "标准的操作按钮，用于确认加入房间，通常使用高亮颜色（如蓝色）表示主要操作。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面包含一个用于输入房主 IP 的表单区域。",
+      "下方有详细的网络连接说明，特别提到了 DevEco 模拟器和 hdc 命令。",
+      "底部有两个操作按钮，分别为取消和加入。"
+    ],
+    "uncertainties": []
+  }
+}

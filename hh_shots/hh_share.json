@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "57fe79be-fa6e-4bb5-bf05-0ea4ae118d36",
+    "createdAt": "2026-11-28T07:13:34.038Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_share.png",
+      "sha256": "382912941ebff320a00724e22faae2a124215c42c5afb18410b081d16c8eaf05"
+    },
+    "requirements": {
+      "text": "房主点了“分享”按钮。当前界面：1) 是否弹出了系统分享面板（底部弹窗，含“分享”标题、应用图标列表如短信/邮件/蓝牙/更多）？2) 面板里有哪些分享目标应用？3) 还是显示了错误弹窗/toast？",
+      "sha256": "75add334cd4162a0752645d4d2e60b7a32a62121f1096c60f067ef9199a1fe58"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕顶部包含应用标题“鸿绘”、房间信息“房间 192.168.76.9:8899”以及“退出协同”、“分享”、“打开”、“保存图片”等按钮。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列标题、状态信息和操作按钮。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "用于实现“退出协同”、“分享”、“打开”和“保存图片”等交互功能。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示应用名称、房间号等文本信息。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "画布区域",
+        "visual_evidence": "屏幕中央的大片黑色区域，显示了一幅正在绘制的画作（橙色太阳图案）。",
+        "component_candidates": [
+          {
+            "name": "Canvas",
+            "confidence": 0.9,
+            "reason": "用于绘制图形和图像的核心组件。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.8,
+            "reason": "用于显示已绘制完成的图片内容。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "工具栏",
+        "visual_evidence": "屏幕底部包含“撤销”、“重做”、“旋转90°”、“水平翻转”、“垂直翻转”、“水印”等功能按钮，以及“选择”、“画笔”、“橡皮”等工具切换按钮。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列工具按钮。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "用于触发各种编辑操作和工具切换。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "颜色选择器",
+        "visual_evidence": "底部工具栏上方有一排圆形颜色按钮，包括白色、黑色、红色、橙色、黄色、绿色、青色、蓝色、紫色、粉色等。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列颜色选项。"
+          },
+          {
+            "name": "Circle",
+            "confidence": 0.9,
+            "reason": "用于显示圆形颜色按钮。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "粗细调节滑块",
+        "visual_evidence": "底部工具栏上方有一个水平滑块，左侧标注“粗细”，右侧显示数值“6”。",
+        "component_candidates": [
+          {
+            "name": "Slider",
+            "confidence": 0.9,
+            "reason": "用于调节画笔粗细的滑动条组件。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示“粗细”标签和当前数值。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "不透明度调节滑块",
+        "visual_evidence": "底部工具栏上方有一个水平滑块，左侧标注“不透明度”，右侧显示数值“100%”。",
+        "component_candidates": [
+          {
+            "name": "Slider",
+            "confidence": 0.9,
+            "reason": "用于调节画笔不透明度的滑动条组件。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示“不透明度”标签和当前百分比数值。"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "提示信息",
+        "visual_evidence": "屏幕中部显示“已保存到图库”的提示文字。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示操作结果提示信息。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面整体为深色主题，适合绘图应用。",
+      "顶部导航栏提供了房间信息和主要操作按钮。",
+      "底部工具栏提供了丰富的绘图工具和编辑功能。",
+      "中间区域为画布，显示当前绘制的内容。",
+      "界面布局清晰，功能分区明确。"
+    ],
+    "uncertainties": []
+  }
+}

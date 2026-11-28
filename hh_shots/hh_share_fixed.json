@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "e513311a-2af4-4a17-baba-db118e7ac5e6",
+    "createdAt": "2026-11-28T07:20:35.884Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_share_fixed.png",
+      "sha256": "927e657e4279add04d12a52eff786a392410c8ccf54faf024616d96a1baa33e7"
+    },
+    "requirements": {
+      "text": "修复后房主点了“分享”。当前屏幕：1) 是否显示系统分享面板（底部弹窗，含预览图和分享目标应用图标，如短信/邮件/华为分享/打印等）？2) 如果是，列出可见分享目标。3) 面板顶部预览图是什么内容？",
+      "sha256": "c2ac1ba8a34b72c4a90fbe52b9c83b480220e77ee42468cf6eed4c05724ea55c"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "分享面板",
+        "visual_evidence": "屏幕底部弹出的白色圆角矩形区域，包含标题、预览图和操作选项。",
+        "component_candidates": [
+          {
+            "name": "CustomDialog",
+            "confidence": 0.9,
+            "reason": "该组件表现为从底部弹出的模态窗口，用于展示分享选项，符合 CustomDialog 的交互特征。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "分享标题与关闭按钮",
+        "visual_evidence": "面板顶部左侧显示“分享 1 项”文本，右侧有一个圆形的“X”关闭图标。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "标题文本和关闭按钮水平排列，通常使用 Row 容器进行布局。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示“分享 1 项”和文件大小文本。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.8,
+            "reason": "右上角的关闭图标通常是一个可点击的按钮组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "预览图",
+        "visual_evidence": "面板中间显示的一张黑色兔子的图片。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.95,
+            "reason": "用于展示待分享的图片内容。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "分享目标列表",
+        "visual_evidence": "预览图下方排列的图标和文字，如“华为分享”、“复制”、“保存至图库”等。",
+        "component_candidates": [
+          {
+            "name": "Grid",
+            "confidence": 0.85,
+            "reason": "分享目标以网格形式排列（第一行一个，第二行四个），Grid 组件适合此类布局。"
+          },
+          {
+            "name": "Column",
+            "confidence": 0.8,
+            "reason": "每个分享选项由图标和下方的文字组成，垂直排列，适合使用 Column 容器。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.9,
+            "reason": "用于显示各个分享渠道的图标（如华为分享图标、打印机图标等）。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示分享渠道的名称，如“华为分享”、“打印”等。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面显示了一个典型的系统级分享面板（Share Sheet），用于将图片分享到不同的应用或进行本地操作。",
+      "顶部导航栏包含“协同”、“分享”、“打开”和“保存图片”按钮，表明当前处于图片查看或编辑模式。"
+    ],
+    "uncertainties": []
+  }
+}

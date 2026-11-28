@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "3ab1596a-6490-4cd4-8215-e2d9d7d3ca7e",
+    "createdAt": "2026-11-28T09:03:45.472Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_host_loaded2.jpeg",
+      "sha256": "38cff839dbd37c958ceae34b1d8f888b236f24bcd88f330b7a8d02f963a54dab"
+    },
+    "requirements": {
+      "text": "这是一个鸿蒙图片编辑器应用截图。请回答：1) 当前页面是照片选择器还是编辑器主界面？2) 画布区域显示的主图片内容是什么？3) 顶部栏和底部栏有哪些按钮文字？",
+      "sha256": "79ce36eaf600dae62f95ed8728920be4cd6a8546449d9f7be54606ac7720c960"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕顶部黑色区域，包含左侧标题“鸿绘”和右侧“协同”、“分享”、“打开”、“保存图片”按钮。",
+        "component_candidates": [
+          {
+            "name": "TitleBar",
+            "confidence": 0.9,
+            "reason": "ArkUI 中用于显示页面标题和导航操作的标准顶部栏组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "顶部操作按钮",
+        "visual_evidence": "顶部右侧排列的四个胶囊状按钮，文字分别为“协同”、“分享”、“打开”、“保存图片”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "标准的可点击操作控件，样式为胶囊形（Capsule）。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "图片画布区域",
+        "visual_evidence": "屏幕中央占据主要面积的黑色背景区域，显示了一张包含黑色兔子的照片。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.9,
+            "reason": "用于展示位图内容的组件。"
+          },
+          {
+            "name": "Canvas",
+            "confidence": 0.8,
+            "reason": "如果是绘图应用，底层可能使用 Canvas 组件来渲染图像和笔触。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "状态提示文本",
+        "visual_evidence": "图片下方显示的白色小字“100%”以及“单指拖动平移画面，双指缩放”。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示纯文本信息的组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "工具栏按钮组",
+        "visual_evidence": "底部区域排列的多行按钮，包括“撤销”、“重做”、“旋转90°”、“水平翻转”、“垂直翻转”、“水印”以及下方的“选择”、“画笔”、“橡皮”等。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于触发特定编辑功能的交互控件。"
+          },
+          {
+            "name": "Flex",
+            "confidence": 0.8,
+            "reason": "用于将多个按钮按行或列进行弹性布局的容器组件。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面呈现典型的图片编辑器布局：顶部为全局操作，中间为画布，底部为工具栏。",
+      "底部工具栏分为两排，上排为图像变换操作（旋转、翻转），下排为绘图工具选择（画笔、形状等）。",
+      "“选择”按钮呈现高亮蓝色，表明当前处于选择模式。"
+    ],
+    "uncertainties": []
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "3af242ac-39d5-44b3-9f4e-be365eecbc11",
+    "createdAt": "2026-11-28T09:07:35.977Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_m_state.jpeg",
+      "sha256": "831941a0e4108400be4bcd2f2117a5a51aaacf2d8a0219717f5ab85d954067cc"
+    },
+    "requirements": {
+      "text": "这是鸿蒙图片编辑器应用截图。请简要回答：1) 当前是照片选择器还是编辑器主界面还是对话框？2) 若是编辑器：画布是否有图片？图片内容是什么？顶部栏按钮文字？3) 若是对话框：标题、输入框、按钮文字分别是什么？",
+      "sha256": "076fd5e04966800216a28e8e799e1e6fe06a1ddec8cca08ab5417a0fbd4cdfc1"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "联系人",
+        "visual_evidence": "屏幕左上角显示的蓝色图标，图标内有人形剪影，下方有文字标签“联系人”。",
+        "component_candidates": [
+          {
+            "name": "GridItem",
+            "confidence": 0.9,
+            "reason": "这是桌面网格布局中的一个独立应用图标项，通常由 GridItem 包裹。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.8,
+            "reason": "图标本身是一个图像资源。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "鸿绘",
+        "visual_evidence": "屏幕上方中间偏左位置显示的蓝色图标，图标内有四个方块，下方有文字标签“鸿绘”。",
+        "component_candidates": [
+          {
+            "name": "GridItem",
+            "confidence": 0.9,
+            "reason": "这是桌面网格布局中的一个独立应用图标项。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.8,
+            "reason": "图标本身是一个图像资源。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "电话",
+        "visual_evidence": "屏幕底部 Dock 栏左侧的绿色图标，图标内有白色电话听筒形状。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.9,
+            "reason": "这是一个静态的应用程序图标图像。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "浏览器",
+        "visual_evidence": "屏幕底部 Dock 栏右侧的蓝色图标，图标内有地球网格形状。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.9,
+            "reason": "这是一个静态的应用程序图标图像。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "状态栏时间",
+        "visual_evidence": "屏幕左上角显示的数字“05:07”。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "这是典型的文本显示组件，用于展示时间信息。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "状态栏图标组",
+        "visual_evidence": "屏幕右上角显示的信号、Wi-Fi、电池等图标。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "这些图标水平排列，通常使用 Row 容器进行布局。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.8,
+            "reason": "每个状态图标本身是图像资源。"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "页面指示器",
+        "visual_evidence": "屏幕底部中央偏上位置的三个小圆点，表示当前页面位置。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.8,
+            "reason": "指示器通常由多个点水平排列组成。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.7,
+            "reason": "每个点可能是一个小图像或自定义绘制的形状。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "这是一个鸿蒙系统的主屏幕界面，显示了多个应用程序图标和状态栏信息。",
+      "界面布局清晰，顶部为状态栏，中间为主要应用区域，底部为 Dock 栏和页面指示器。"
+    ],
+    "uncertainties": []
+  }
+}

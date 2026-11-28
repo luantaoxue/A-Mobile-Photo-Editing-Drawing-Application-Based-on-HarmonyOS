@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "23110222-9ac1-4f89-866d-9cf9d86bc0c1",
+    "createdAt": "2026-11-28T08:13:47.482Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_dlg_hint.png",
+      "sha256": "9631ff0c4e6d07cfbf48727201221dd077daaf6cd0f0e58337df6834508c56a0"
+    },
+    "requirements": {
+      "text": "房主打开协同对话框截图。1) 对话框是否显示（标题“多人协同编辑”）？2) 是否有灰色小字提示“模拟器联调：宿主机对建房模拟器执行 hdc fport...”？3) 底部两个按钮的文字和大概位置（取消/创建）？4) 当前是创建还是加入模式？",
+      "sha256": "36a8fa0af6a98576a79adcbf36599e124f07e82e7aa6f9cd527d8082e0199065"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "多人协同编辑",
+        "visual_evidence": "弹窗顶部居中的黑色粗体标题文字",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示标题文本，样式为加粗居中"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "你的昵称",
+        "visual_evidence": "标题下方的浅灰色圆角矩形输入框，内部有占位符文字",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 0.9,
+            "reason": "用于用户输入昵称，具有典型的输入框视觉特征"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "创建房间",
+        "visual_evidence": "输入框下方左侧的蓝色圆角按钮",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "高亮显示的蓝色按钮，用于触发创建房间操作"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "加入房间",
+        "visual_evidence": "输入框下方右侧的深灰色圆角按钮",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "次要样式的按钮，用于触发加入房间操作"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "创建后把本机 IP 告诉同伴...",
+        "visual_evidence": "按钮下方的灰色说明文字",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示操作提示或说明信息"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "模拟器联调：宿主机对建房模拟器执行 hdc fport...",
+        "visual_evidence": "说明文字下方的更小字号灰色提示文本",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示辅助性的调试或技术提示信息"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "取消",
+        "visual_evidence": "弹窗底部左侧的深灰色圆角按钮",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于取消当前操作或关闭弹窗"
+          }
+        ]
+      },
+      {
+        "id": "component-8",
+        "name": "创建",
+        "visual_evidence": "弹窗底部右侧的蓝色圆角按钮",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于确认并执行创建操作的主按钮"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "当前界面为模态对话框（Dialog），覆盖在主应用界面之上",
+      "对话框包含标题、输入框、功能按钮组、说明文本和操作按钮组",
+      "整体布局为垂直排列，元素居中对齐",
+      "按钮采用圆角设计，颜色区分主次操作"
+    ],
+    "uncertainties": []
+  }
+}

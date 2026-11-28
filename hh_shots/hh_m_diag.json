@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "d2c1d206-6e80-4312-9550-e11309a61444",
+    "createdAt": "2026-11-28T10:21:31.323Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_m_diag.jpeg",
+      "sha256": "8ae4f0600289b2d2d70595364b6cd6bbf84a8c998a52449521feabbf46cab8de"
+    },
+    "requirements": {
+      "text": "判断这是锁屏界面还是应用界面。如果是锁屏，说明时间/锁屏图标/上滑提示；如果是应用界面，描述顶部按钮和画布内容。",
+      "sha256": "1b755615b36557e0e88e36bb3fb3544c7bcea32f055337ef550053584057c65f"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕顶部黑色背景区域，包含左侧标题“鸿绘”和右侧“协同”、“分享”、“打开”、“保存图片”等按钮。",
+        "component_candidates": [
+          {
+            "name": "TitleBar",
+            "confidence": 0.9,
+            "reason": "位于屏幕顶部，包含标题文本和一系列操作按钮，符合导航栏的布局特征。"
+          },
+          {
+            "name": "Row",
+            "confidence": 0.8,
+            "reason": "内部元素水平排列，可以使用 Row 容器实现。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "顶部操作按钮组",
+        "visual_evidence": "导航栏右侧的“协同”、“分享”、“打开”灰色胶囊状按钮，以及蓝色的“保存图片”按钮。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "具有明确的点击区域和文本标签，且样式符合 Button 组件的胶囊或圆角矩形形态。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "图片展示区",
+        "visual_evidence": "屏幕中央占据主要区域的兔子照片。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.95,
+            "reason": "用于显示位图图像，是展示照片的标准组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "底部工具栏",
+        "visual_evidence": "屏幕底部黑色背景区域，包含“撤销”、“重做”、“旋转90°”等功能按钮，以及“选择”、“画笔”等工具选项。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "底部工具栏内的按钮呈水平排列，适合使用 Row 容器。"
+          },
+          {
+            "name": "Flex",
+            "confidence": 0.8,
+            "reason": "如果按钮数量过多需要换行或自适应宽度，Flex 容器也是常见选择。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "工具选项按钮",
+        "visual_evidence": "底部工具栏中的“选择”（蓝色高亮）、“画笔”、“橡皮”、“直线”等圆形或胶囊状按钮。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "这些是典型的工具切换按钮，具有文本标签和背景色，符合 Button 组件特征。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "状态提示文本",
+        "visual_evidence": "图片下方显示的“100%”和“已退出协同编辑”灰色小字。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示简短的文本信息，如状态或比例。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "这是一个图片编辑或查看类的应用界面。",
+      "界面布局清晰，分为顶部导航区、中间内容展示区（图片）和底部工具操作区。",
+      "采用了深色模式（Dark Mode）设计。"
+    ],
+    "uncertainties": []
+  }
+}

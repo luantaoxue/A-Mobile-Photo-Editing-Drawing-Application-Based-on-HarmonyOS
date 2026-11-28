@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "f8aa95d3-642e-4c8a-ad9d-332834241422",
+    "createdAt": "2026-11-28T10:36:42.304Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_m_v3_final.jpeg",
+      "sha256": "4bc3e10ffc15f66c30468d59e2f88f84aface8ee7022ee43fab4fd27c5e3cf4f"
+    },
+    "requirements": {
+      "text": "画布中央的照片是否完整连续显示（黑兔蓝笼照片）？是否存在切片、错位、分块、灰色空白区域？顶部栏和状态提示是什么？",
+      "sha256": "e118150691e650e13975f196c6aa92547a7f1f9354378e23d2de276a47028782"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕顶部包含应用标题“鸿绘”、功能按钮（退出协同、分享、打开）以及主要操作按钮（保存图片）的深色区域。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列标题和多个按钮组件。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "对应“退出协同”、“分享”、“打开”、“保存图片”等可点击元素。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示“鸿绘”标题及按钮上的文字。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "状态指示器",
+        "visual_evidence": "导航栏下方显示“协同中 · 房主 10.0.2.2”文本，以及带有红/蓝圆点的“房主”和“画友”标签。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列状态文本和标签。"
+          },
+          {
+            "name": "Badge",
+            "confidence": 0.8,
+            "reason": "用于显示带有颜色圆点的状态标签（房主/画友）。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "显示具体的状态描述文字。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "画布/图片显示区",
+        "visual_evidence": "屏幕中央占据主要区域的黑色背景上，完整显示了一张黑兔在蓝色笼子里的照片，无切片或错位。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.95,
+            "reason": "用于展示核心的兔子照片内容。"
+          },
+          {
+            "name": "Canvas",
+            "confidence": 0.85,
+            "reason": "作为绘图应用的核心区域，可能使用Canvas组件进行图像渲染和协同绘制。"
+          },
+          {
+            "name": "Stack",
+            "confidence": 0.8,
+            "reason": "可能用于将图片层叠在黑色背景之上。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "底部工具栏",
+        "visual_evidence": "屏幕底部包含两行操作按钮，第一行为“撤销”、“重做”、“旋转”等编辑功能，第二行为“选择”、“画笔”、“橡皮”等绘图工具。",
+        "component_candidates": [
+          {
+            "name": "Column",
+            "confidence": 0.9,
+            "reason": "用于垂直排列多行工具按钮。"
+          },
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于在每一行内水平排列多个工具按钮。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "对应底部的各种功能胶囊按钮（如“重做”、“画笔”）。"
+          },
+          {
+            "name": "Scroll",
+            "confidence": 0.7,
+            "reason": "如果工具栏内容超出屏幕宽度，可能需要横向滚动支持。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "状态信息栏",
+        "visual_evidence": "底部工具栏上方显示“100%”缩放比例和“协同编辑中”的状态文本。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列缩放比例和状态文本。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "显示具体的数值和状态文字。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面是一个典型的图片协同编辑应用，采用深色模式。",
+      "顶部为功能操作区，中部为画布展示区，底部为工具选择区，布局清晰。",
+      "图片显示完整，未见明显的切片或渲染错误。"
+    ],
+    "uncertainties": []
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "3fe8c343-557b-4e16-8cc9-798c706e354a",
+    "createdAt": "2026-11-28T06:38:56.711Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/m90_join_mode2.png",
+      "sha256": "3e1e8f7047d756f5a8e42ded21ed6a57ef4e9da48aa5aabd96a80f77e7d0c33c"
+    },
+    "requirements": {
+      "text": "当前对话框是加入房间模式吗？画面中是否有\"房主IP\"或IP地址输入框？底部右侧按钮文字是\"加入\"还是\"创建\"？哪个模式按钮是蓝色高亮的（创建房间还是加入房间）？",
+      "sha256": "486f41d8e6b369d502c4774c1c9f45d7a612f94eb112071104552b5c24b507b5"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "多人协同编辑标题",
+        "visual_evidence": "弹窗顶部居中显示的黑色粗体文字“多人协同编辑”。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示标题文本，通常配合 fontWeight 和 fontSize 属性设置样式。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "昵称输入框",
+        "visual_evidence": "标题下方带有灰色占位符文本“你的昵称”的圆角矩形输入区域，左侧有蓝色光标。",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 0.95,
+            "reason": "标准的单行文本输入组件，支持 placeholder 和 focus 状态。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "模式切换按钮组",
+        "visual_evidence": "中间一行包含两个并排的圆角按钮，左侧为深灰色“创建房间”，右侧为蓝色高亮“加入房间”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "用于触发创建或加入房间的操作，通过 backgroundColor 区分选中状态。"
+          },
+          {
+            "name": "RadioGroup",
+            "confidence": 0.7,
+            "reason": "虽然视觉上是按钮，但逻辑上属于互斥选择，可能由 RadioGroup 包裹自定义 Button 实现。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "房主IP输入框",
+        "visual_evidence": "模式按钮下方带有灰色占位符文本“房主 IP (如 192.168.1.100)”的圆角矩形输入区域。",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 0.95,
+            "reason": "用于输入 IP 地址，placeholder 提示了输入格式。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "底部操作按钮组",
+        "visual_evidence": "弹窗底部一行包含两个并排的圆角按钮，左侧为深灰色“取消”，右侧为蓝色“加入”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "标准的确认与取消操作按钮。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "弹窗容器",
+        "visual_evidence": "覆盖在背景之上的白色圆角矩形区域，包含上述所有表单元素。",
+        "component_candidates": [
+          {
+            "name": "CustomDialog",
+            "confidence": 0.9,
+            "reason": "ArkUI 中用于实现自定义弹窗内容的容器组件。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面处于“加入房间”模式，因为“加入房间”按钮和底部的“加入”按钮均为蓝色高亮状态，且显示了“房主 IP”输入框。",
+      "背景是一个图片编辑应用界面，包含顶部工具栏（协同、分享等）和底部绘图工具栏（颜色选择、粗细滑块等）。"
+    ],
+    "uncertainties": []
+  }
+}

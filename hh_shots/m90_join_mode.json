@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "242b27dc-c3c3-4c64-9a51-5d4ca4b351eb",
+    "createdAt": "2026-11-28T06:37:42.870Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/m90_join_mode.png",
+      "sha256": "b90b8f5df92e0e9876c8556aa0334c009c046b8389cd02bd59ea155514211d6b"
+    },
+    "requirements": {
+      "text": "对话框现在处于\"创建房间\"还是\"加入房间\"模式？如果是加入模式，请给出：1) IP地址输入框的位置描述（框内文字/占位符）；2) 底部右侧确认按钮的文字（创建/加入）；3) 输入框和确认按钮在画面中的相对位置（上半/中部/下部）。",
+      "sha256": "d471c670d096324259d3fe1fc2851a22a34fb030af38ab4cda67ad93c283d4f6"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "多人协同编辑标题",
+        "visual_evidence": "弹窗顶部居中显示的黑色粗体文字“多人协同编辑”。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示标题文本。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "昵称输入框",
+        "visual_evidence": "标题下方有一个浅灰色背景的圆角矩形区域，内部显示占位符文字“你的昵称”。",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 0.9,
+            "reason": "用于用户输入文本信息，具有占位符提示。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "创建房间按钮",
+        "visual_evidence": "输入框下方左侧有一个蓝色背景的圆角按钮，文字为“创建房间”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "标准的操作按钮样式，用于触发创建房间动作。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "加入房间按钮",
+        "visual_evidence": "输入框下方右侧有一个深灰色背景的圆角按钮，文字为“加入房间”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "标准的操作按钮样式，用于触发加入房间动作。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "说明文本",
+        "visual_evidence": "两个主要按钮下方有一段灰色的说明文字：“创建后把本机 IP 告诉同伴，同一 Wi-Fi 或热点下即可加入”。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示辅助说明信息。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "取消按钮",
+        "visual_evidence": "弹窗底部左侧有一个深灰色背景的圆角按钮，文字为“取消”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于取消当前操作或关闭弹窗。"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "创建按钮",
+        "visual_evidence": "弹窗底部右侧有一个蓝色背景的圆角按钮，文字为“创建”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于确认并执行创建操作。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面显示一个模态弹窗（Dialog），用于配置多人协同编辑的会话。",
+      "弹窗包含昵称输入、模式选择（创建/加入）以及确认/取消操作。",
+      "背景可见绘图工具栏，表明这是一个绘图应用的协同功能入口。"
+    ],
+    "uncertainties": []
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "e543cf93-5d66-4976-b893-94deec1c9854",
+    "createdAt": "2026-11-28T06:25:52.780Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/m90_crop_tr.png",
+      "sha256": "1fe1b8cd50e3ca1154730c4384701a25c351d62cb952c59eb9e1494de6164454"
+    },
+    "requirements": {
+      "text": "这是截图右上角裁剪区域（原图坐标偏移 x=900, y=250）。描述区域内所有可见元素及其在本裁剪图内的像素位置，特别是是否有 X 关闭按钮或\"所有相册\"文字，给出它们的中心像素坐标。",
+      "sha256": "4061dfba50c9fe0f69203df034cbff3698f9ab1ded35c511faf205572a072325"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 380,
+      "height": 500
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "关闭按钮",
+        "visual_evidence": "左侧白色圆角面板上可见两个带有 'X' 符号的圆形图标，通常用于关闭或移除操作。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "带有 'X' 符号的圆形区域是典型的关闭或取消按钮，在 ArkUI 中通常使用 Button 组件配合 Image 或 Text 组件实现。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "数字标签",
+        "visual_evidence": "左上角灰色背景区域内显示数字 '100'。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示纯文本数字，是 Text 组件的典型用途。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "顶部蓝色区域",
+        "visual_evidence": "图像顶部边缘可见一部分蓝色圆角矩形区域。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.6,
+            "reason": "可能是背景图片或装饰性图片的一部分。"
+          },
+          {
+            "name": "Div",
+            "confidence": 0.5,
+            "reason": "可能是用于布局或背景色的容器组件。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面左侧有一个白色的悬浮面板或侧边栏，包含操作按钮。",
+      "背景主要为深色（黑色或深灰色）。"
+    ],
+    "uncertainties": [
+      "由于截图仅为局部裁剪，无法确定 '100' 的具体含义（如电量、数量或进度），也无法确定顶部蓝色区域的具体组件类型。"
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "451a2f5f-a75e-4476-8ee2-493b9a959e23",
+    "createdAt": "2026-11-28T06:58:13.987Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/m90_join_state.png",
+      "sha256": "87e3de3b3c4f9b74ce80e0bf984681bcd5a1e83c8047b348e678ac573d2120a3"
+    },
+    "requirements": {
+      "text": "当前界面：1) 协同对话框是否还开着（多人协同编辑弹窗）？2) 如果开着，是创建还是加入模式？IP输入框里有什么文字？3) 如果对话框已关闭，顶部状态栏显示什么提示文字（协同中/先打开一张图片等）？4) 软键盘是否弹出？",
+      "sha256": "8f188777445c8ef52b5e018df2d997860c7c26a3e9898e28eff0b9bd05bec1eb"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕顶部包含应用名称“鸿绘”、功能按钮“退出协同”、“分享”、“打开”以及高亮的“保存图片”按钮。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列标题和多个操作按钮。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于实现“退出协同”、“分享”、“打开”、“保存图片”等交互操作。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "状态指示栏",
+        "visual_evidence": "导航栏下方显示“协同中 · 房主 10.0.2.2”文本，以及“房主”、“画友”的图例标签。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示协同状态文本和IP地址。"
+          },
+          {
+            "name": "Badge",
+            "confidence": 0.8,
+            "reason": "用于显示带有颜色圆点的状态标签（房主、画友）。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "图片选择弹窗",
+        "visual_evidence": "屏幕中央覆盖了一个白色圆角矩形区域，包含“所有图片”、“所有相册”选项卡，以及“安全访问图库”的提示卡片和“拍照”图标。",
+        "component_candidates": [
+          {
+            "name": "Sheet",
+            "confidence": 0.9,
+            "reason": "典型的底部弹出式半屏窗口，用于选择图片。"
+          },
+          {
+            "name": "Tabs",
+            "confidence": 0.85,
+            "reason": "顶部的“所有图片”和“所有相册”呈现为分段控制器或选项卡样式。"
+          },
+          {
+            "name": "Alert",
+            "confidence": 0.8,
+            "reason": "用于显示“安全访问图库”的权限提示信息。"
+          },
+          {
+            "name": "Grid",
+            "confidence": 0.8,
+            "reason": "用于展示相册或图片的网格布局（虽然当前主要为空或仅显示拍照入口）。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "底部工具栏",
+        "visual_evidence": "屏幕底部排列着多行功能按钮，包括“撤销”、“重做”、“旋转90°”、“选择”、“画笔”、“橡皮”等。",
+        "component_candidates": [
+          {
+            "name": "Flex",
+            "confidence": 0.9,
+            "reason": "用于自适应排列多行多列的工具按钮。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "底部的“选择”、“画笔”等均为可点击的功能按钮，部分有选中态（蓝色背景）。"
+          },
+          {
+            "name": "Scroll",
+            "confidence": 0.8,
+            "reason": "底部按钮较多，可能存在横向滚动以容纳更多工具。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "状态提示文本",
+        "visual_evidence": "底部工具栏上方显示“100%”和“协同编辑中”字样。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示缩放比例和当前编辑状态。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面处于图片编辑模式，且开启了多人协同功能（显示“协同中”）。",
+      "用户正在尝试从图库选择图片，触发了系统级的权限提示弹窗（安全访问图库）。",
+      "底部工具栏提供了丰富的绘图和编辑工具。"
+    ],
+    "uncertainties": []
+  }
+}

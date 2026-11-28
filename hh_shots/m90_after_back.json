@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "4eabe240-8b21-4dbf-953c-df4fcac8dc18",
+    "createdAt": "2026-11-28T06:21:51.731Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/m90_after_back.png",
+      "sha256": "7b8b82e9be6181920fbdc360a51da06bd958138a4e0f04a712e467f9cde7e045"
+    },
+    "requirements": {
+      "text": "当前界面是哪个应用？是否还有图片选择器覆盖层？简要描述顶部按钮和中间内容",
+      "sha256": "2d59d4fa9600978dccada00d2636abb3d767fc3f83c5cd141bc126a9fa611ab0"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕顶部包含应用名称“鸿绘”以及“协同”、“分享”、“打开”、“保存图片”等按钮。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列顶部的文本标题和多个操作按钮。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "顶部的“协同”、“分享”、“打开”和“保存图片”均为典型的按钮组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "图片选择器覆盖层",
+        "visual_evidence": "屏幕中央悬浮着一个白色卡片，包含“所有图片”、“所有相册”标签页，以及“安全访问图库”的提示框和“拍照”图标。",
+        "component_candidates": [
+          {
+            "name": "Sheet",
+            "confidence": 0.85,
+            "reason": "该界面呈现为从底部或中间弹出的半屏/全屏浮层，符合 Sheet 组件的特征。"
+          },
+          {
+            "name": "Tabs",
+            "confidence": 0.9,
+            "reason": "覆盖层顶部的“所有图片”和“所有相册”是典型的 Tab 切换结构。"
+          },
+          {
+            "name": "Grid",
+            "confidence": 0.8,
+            "reason": "覆盖层内部用于展示图片缩略图的区域通常使用 Grid 布局。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "颜色选择器",
+        "visual_evidence": "屏幕下半部分有一排圆形的颜色图标（白、黑、红、橙等）。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "颜色圆点呈水平线性排列。"
+          },
+          {
+            "name": "Radio",
+            "confidence": 0.8,
+            "reason": "圆形图标用于单选颜色，功能上类似于 Radio 组。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "粗细调节滑块",
+        "visual_evidence": "标有“粗细”文字，右侧有数字“6”，中间是一个带有白色圆点的蓝色进度条。",
+        "component_candidates": [
+          {
+            "name": "Slider",
+            "confidence": 0.95,
+            "reason": "典型的滑块组件，用于调节数值大小。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "不透明度调节滑块",
+        "visual_evidence": "标有“不透明度”文字，右侧有“100%”，中间是一个带有白色圆点的蓝色进度条。",
+        "component_candidates": [
+          {
+            "name": "Slider",
+            "confidence": 0.95,
+            "reason": "典型的滑块组件，用于调节百分比数值。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "工具栏按钮组",
+        "visual_evidence": "底部包含两排圆角矩形按钮，如“撤销”、“重做”、“旋转90°”、“画笔”、“橡皮”等。",
+        "component_candidates": [
+          {
+            "name": "Flex",
+            "confidence": 0.9,
+            "reason": "按钮数量较多且可能换行或自适应排列，Flex 布局最适合此类工具栏。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "具体的“画笔”、“橡皮”等均为按钮组件。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面是一个图片编辑应用（鸿绘），当前处于绘图模式。",
+      "屏幕中央叠加了一个系统级的图片选择器界面，显示应用仅拥有部分图库访问权限。",
+      "底部工具栏提供了丰富的绘图工具，包括颜色、粗细、透明度调节以及形状和编辑操作。"
+    ],
+    "uncertainties": []
+  }
+}

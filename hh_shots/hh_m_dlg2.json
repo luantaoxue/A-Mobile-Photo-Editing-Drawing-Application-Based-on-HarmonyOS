@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "464e85ca-656c-4386-b1f6-06766bcfd549",
+    "createdAt": "2026-11-28T09:13:33.122Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_m_dlg2.jpeg",
+      "sha256": "3e82e8ff8179618a03c86a942794d285e9740d7fb8d168184547d7b20a3ef994"
+    },
+    "requirements": {
+      "text": "这是鸿蒙图片编辑器的协同对话框截图（屏幕宽1280高2832）。请精确回答：1) 对话框标题和当前标签页（创建房间/加入房间）？2) 各输入框的标签和内容（特别是房主 IP 输入框的当前文本）？3) 确认按钮的文字及其在屏幕上的大致像素位置（x,y 中心点）？4) 是否有软键盘？5) 对话框外底部是否可见画布内容，内容是什么？",
+      "sha256": "2a1185650ab181a70914e0efdfbd79cde89f5e671829e9293b1bb6500363ee21"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "多人协同编辑",
+        "visual_evidence": "对话框顶部居中的粗体标题文字",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "显示静态标题文本，字体加粗且居中"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "你的昵称",
+        "visual_evidence": "位于标题下方的浅灰色圆角矩形输入框，内部显示占位符文本",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 0.9,
+            "reason": "用于输入用户昵称的文本输入框，具有典型的 placeholder 样式"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "创建房间",
+        "visual_evidence": "左侧深灰色圆角按钮，文字为白色",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "标准的操作按钮，用于触发创建房间动作"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "加入房间",
+        "visual_evidence": "右侧蓝色圆角按钮，文字为白色",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "高亮显示的蓝色按钮，通常表示主要操作或当前选中状态"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "10.0.2.2",
+        "visual_evidence": "位于按钮下方的输入框，显示已输入的 IP 地址文本，光标可见",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 0.9,
+            "reason": "用于输入 IP 地址的文本框，当前处于编辑状态"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "真机需与房主同一 Wi-Fi...",
+        "visual_evidence": "IP 输入框下方的灰色小字说明文本",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "辅助说明文本，字体较小，颜色较浅"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "取消",
+        "visual_evidence": "底部左侧深灰色圆角按钮",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于取消操作的次要按钮"
+          }
+        ]
+      },
+      {
+        "id": "component-8",
+        "name": "加入",
+        "visual_evidence": "底部右侧蓝色圆角按钮",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于确认加入房间的主要操作按钮"
+          }
+        ]
+      },
+      {
+        "id": "component-9",
+        "name": "软键盘",
+        "visual_evidence": "屏幕底部弹出的全键盘布局，包含字母、数字和功能键",
+        "component_candidates": [
+          {
+            "name": "Keyboard",
+            "confidence": 0.9,
+            "reason": "系统级软键盘组件，用于文本输入"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "当前界面为模态对话框，覆盖在主应用界面之上",
+      "对话框背景为半透明遮罩，聚焦用户注意力于协同编辑功能",
+      "输入框和按钮采用圆角设计，符合现代 UI 风格",
+      "蓝色按钮表示主要操作，深灰色按钮表示次要或取消操作",
+      "软键盘已弹出，表明用户正在或刚刚进行文本输入"
+    ],
+    "uncertainties": []
+  }
+}

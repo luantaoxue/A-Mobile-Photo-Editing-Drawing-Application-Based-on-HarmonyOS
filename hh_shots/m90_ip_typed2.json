@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "0b8cad93-5348-40df-905b-ab2c127270c2",
+    "createdAt": "2026-11-28T08:18:07.036Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/m90_ip_typed2.png",
+      "sha256": "5ccdc1e99f276fcbbf5a360f00ea525589f74d10c337e3180badb57af50f5081"
+    },
+    "requirements": {
+      "text": "成员协同对话框加入模式。重点：1) “房主 IP”输入框内现在显示的文字是什么（精确逐字符读出，如 10.0.2.2）？2) 软键盘是否弹出？3) 底部右侧蓝色按钮文字？",
+      "sha256": "2873007ca4fde086fe4370838cc8cdd57248ca6ee887414ad17ca0663e8f692e"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "多人协同编辑标题",
+        "visual_evidence": "弹窗顶部居中显示的粗体文字“多人协同编辑”。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示标题文本，通常配合 fontWeight 属性加粗。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "你的昵称输入框",
+        "visual_evidence": "位于标题下方，显示灰色占位符文字“你的昵称”的圆角矩形区域。",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 0.95,
+            "reason": "用于接收用户输入的昵称，placeholder 属性显示提示文字。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "创建房间按钮",
+        "visual_evidence": "左侧深灰色背景的圆角按钮，文字为“创建房间”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "标准的操作按钮，具有点击交互功能。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "加入房间按钮",
+        "visual_evidence": "右侧蓝色背景的圆角按钮，文字为“加入房间”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "高亮显示的主要操作按钮。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "房主 IP 输入框",
+        "visual_evidence": "显示占位符文字“房主 IP (如 192.168.1.100)”的输入区域。",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 0.95,
+            "reason": "用于输入 IP 地址，placeholder 提供了格式示例。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "IP 说明文本",
+        "visual_evidence": "位于 IP 输入框下方的小号灰色文字，内容涉及 Wi-Fi 和 DevEco 模拟器说明。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于展示辅助说明信息，字体较小且颜色较淡。"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "取消按钮",
+        "visual_evidence": "底部左侧深灰色按钮，文字为“取消”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于关闭或取消当前操作的次要按钮。"
+          }
+        ]
+      },
+      {
+        "id": "component-8",
+        "name": "加入按钮",
+        "visual_evidence": "底部右侧蓝色按钮，文字为“加入”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "确认执行加入操作的主要按钮。"
+          }
+        ]
+      },
+      {
+        "id": "component-9",
+        "name": "弹窗容器",
+        "visual_evidence": "覆盖在背景之上的白色圆角矩形区域，包含上述所有协同编辑相关组件。",
+        "component_candidates": [
+          {
+            "name": "CustomDialog",
+            "confidence": 0.9,
+            "reason": "典型的模态对话框布局，用于承载表单和交互按钮。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面处于一个模态对话框（Dialog）状态，背景被遮罩变暗。",
+      "对话框采用垂直布局（Column），元素居中对齐。",
+      "按钮采用成对排列，颜色区分主次操作（蓝色为主，深灰为次）。"
+    ],
+    "uncertainties": []
+  }
+}

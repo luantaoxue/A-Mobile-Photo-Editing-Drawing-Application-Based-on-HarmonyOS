@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "526e50dc-7d8b-447a-a2d9-ea9bc0ee91fe",
+    "createdAt": "2026-11-28T07:15:42.073Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_share3.png",
+      "sha256": "d7ac7f4f1a55eb8ed75a30de2763b14f7ef3d33196ee5896703b0fe599ee490b"
+    },
+    "requirements": {
+      "text": "当前屏幕：1) 是否显示系统分享面板（底部弹窗含“分享”标题和分享目标应用图标网格）？2) 如果是，列出可见的分享目标名称。3) 如果不是，描述当前界面。",
+      "sha256": "b351084f5de0c127c26a3843aeb52fc9db5440945af391f45c1783f0c1dcfc2c"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕顶部包含应用标题“鸿绘”以及“退出协同”、“分享”、“打开”、“保存图片”等按钮的区域。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列标题和多个操作按钮。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "用于实现“退出协同”、“分享”等点击交互功能。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "画布区域",
+        "visual_evidence": "屏幕中央的黑色背景区域，显示有缩略图（如夕阳图片）和工具栏截图。",
+        "component_candidates": [
+          {
+            "name": "Canvas",
+            "confidence": 0.8,
+            "reason": "绘图应用的核心区域，用于绘制和显示图像内容。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.8,
+            "reason": "用于显示画布上的图片内容。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "颜色选择器",
+        "visual_evidence": "屏幕下半部分显示的一排圆形颜色图标（白、黑、红、橙等）。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列颜色选项。"
+          },
+          {
+            "name": "Radio",
+            "confidence": 0.7,
+            "reason": "圆形图标具有单选互斥的特性，选中态有白色描边。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "粗细调节滑块",
+        "visual_evidence": "标有“粗细”文字，右侧显示数值“6”，中间为蓝色进度条和白色滑块。",
+        "component_candidates": [
+          {
+            "name": "Slider",
+            "confidence": 0.95,
+            "reason": "典型的滑动条组件，用于在连续范围内调整数值。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "不透明度调节滑块",
+        "visual_evidence": "标有“不透明度”文字，右侧显示“100%”，中间为蓝色进度条和白色滑块。",
+        "component_candidates": [
+          {
+            "name": "Slider",
+            "confidence": 0.95,
+            "reason": "典型的滑动条组件，用于调整透明度百分比。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "底部工具栏",
+        "visual_evidence": "屏幕最底部包含“撤销”、“重做”、“旋转90°”、“画笔”、“橡皮”等功能的按钮网格。",
+        "component_candidates": [
+          {
+            "name": "Flex",
+            "confidence": 0.9,
+            "reason": "用于自适应排列多个功能按钮，支持换行或滚动。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "用于触发具体的绘图工具操作。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面未显示系统原生的分享面板（底部弹窗），而是应用内自定义的绘图工具栏和属性设置区。",
+      "界面包含典型的绘图应用功能：颜色选择、笔触粗细/透明度调节、图形工具选择。"
+    ],
+    "uncertainties": []
+  }
+}

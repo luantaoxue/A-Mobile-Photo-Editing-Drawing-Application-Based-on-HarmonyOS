@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "ad7c761d-0944-45bb-8255-b595ab309248",
+    "createdAt": "2026-11-28T09:24:41.742Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_m_stroke2.jpeg",
+      "sha256": "e5afac2b049f85151f71b55c8dd22564d8a20cbaa9b178ebd9e8bcda1489f7f0"
+    },
+    "requirements": {
+      "text": "这是图片编辑器（成员端，已加入协同房间）的截图，画布上显示兔子照片。请精确回答：1) 兔子照片上是否画了一条手绘的彩色笔迹/曲线（大约从图片左中到右下的斜线）？笔迹是什么颜色？2) 底部工具栏哪个工具处于选中/高亮状态（画笔还是橡皮）？3) 除了照片本身，画布上有没有其他新绘制的标记？",
+      "sha256": "7073eb9e93c583da27114623928ea7f2510654bb249fe252c639480451eb46c0"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕顶部包含应用标题“鸿绘”、功能按钮“退出协同”、“分享”、“打开”以及高亮的“保存图片”按钮。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.95,
+            "reason": "用于水平排列标题和多个操作按钮。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "用于实现“保存图片”、“退出协同”等点击交互。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "画布区域",
+        "visual_evidence": "屏幕中央显示兔子照片，照片上叠加了一条红色的手绘斜线。",
+        "component_candidates": [
+          {
+            "name": "Canvas",
+            "confidence": 0.9,
+            "reason": "用于实现自由绘制、涂鸦和显示图片叠加层。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.85,
+            "reason": "用于显示底层的兔子照片。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "颜色选择器",
+        "visual_evidence": "底部工具栏上方有一排圆形的颜色选项，其中红色圆圈被白色边框高亮选中。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.9,
+            "reason": "用于水平排列颜色选项。"
+          },
+          {
+            "name": "Radio",
+            "confidence": 0.8,
+            "reason": "用于单选颜色，选中态通过边框高亮显示。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "粗细调节滑块",
+        "visual_evidence": "显示“粗细”文字，右侧有数字“6”，中间是带有白色滑块的蓝色进度条。",
+        "component_candidates": [
+          {
+            "name": "Slider",
+            "confidence": 0.95,
+            "reason": "典型的滑动条组件，用于调节数值（画笔粗细）。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "不透明度调节滑块",
+        "visual_evidence": "显示“不透明度”文字，右侧有“100%”，中间是带有白色滑块的蓝色进度条。",
+        "component_candidates": [
+          {
+            "name": "Slider",
+            "confidence": 0.95,
+            "reason": "典型的滑动条组件，用于调节数值（不透明度）。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "底部工具栏",
+        "visual_evidence": "屏幕最底部包含两排按钮，第一排为“撤销”、“重做”等操作，第二排为“选择”、“画笔”、“橡皮”等模式切换，其中“画笔”呈蓝色高亮。",
+        "component_candidates": [
+          {
+            "name": "Flex",
+            "confidence": 0.9,
+            "reason": "用于多行多列的按钮布局，支持自动换行。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "用于触发具体的编辑功能或切换模式。"
+          },
+          {
+            "name": "Toggle",
+            "confidence": 0.7,
+            "reason": "用于在互斥的模式（如画笔/橡皮）之间进行切换，视觉上类似分段控制器。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面处于图片编辑模式，当前选中的工具是“画笔”，颜色为红色，粗细为6，不透明度100%。",
+      "画布上已有一条红色的手绘线条，与当前选中的工具属性一致。"
+    ],
+    "uncertainties": []
+  }
+}

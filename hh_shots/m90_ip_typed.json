@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "f53269ed-c983-4922-ae41-091f5fb690be",
+    "createdAt": "2026-11-28T06:39:57.777Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/m90_ip_typed.png",
+      "sha256": "5de476eba2da41fdca9212ff13fc053dcda7dc4cd51dd0a6aa56e155bfb6a191"
+    },
+    "requirements": {
+      "text": "1) \"房主IP\"输入框里现在显示的文字是什么？2) 软键盘是否弹出？3) 对话框是否还在？4) 底部右侧按钮文字？5) 如果能看到IP输入框和\"加入\"按钮，描述它们在屏幕上的大概位置（上中下、大约几分之几高度处）",
+      "sha256": "7c72014cf11452de364e3f7bda5ccc6db7fab8d990eb41109f43166075b239ae"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1280,
+      "height": 2832
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "多人协同编辑",
+        "visual_evidence": "对话框顶部居中的粗体标题文字",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "作为模态框的标题，通常使用大号加粗的文本组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "你的昵称",
+        "visual_evidence": "标题下方的浅灰色圆角矩形输入框，显示占位符文本",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 0.95,
+            "reason": "用于用户输入昵称的文本输入框，具有典型的输入框样式。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "创建房间",
+        "visual_evidence": "左侧深灰色圆角按钮",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "标准的操作按钮，用于触发创建房间的动作。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "加入房间",
+        "visual_evidence": "右侧蓝色圆角按钮",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "高亮显示的蓝色按钮，通常表示主要操作。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "10.0.2.2",
+        "visual_evidence": "位于中间按钮下方的输入框，显示IP地址",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 0.9,
+            "reason": "用于输入或显示房主IP地址的文本框。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "取消",
+        "visual_evidence": "底部左侧深灰色按钮",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于取消当前操作的次要按钮。"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "加入",
+        "visual_evidence": "底部右侧蓝色按钮",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于确认加入房间的主要操作按钮。"
+          }
+        ]
+      },
+      {
+        "id": "component-8",
+        "name": "软键盘",
+        "visual_evidence": "屏幕底部弹出的全键盘布局",
+        "component_candidates": [
+          {
+            "name": "Keyboard",
+            "confidence": 1,
+            "reason": "系统级输入法键盘，用于文本输入。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面显示一个模态对话框（Dialog/Popup），覆盖在应用主界面之上。",
+      "对话框包含表单元素（输入框）和操作按钮。",
+      "软键盘已弹出，表明当前焦点可能在某个输入框中。"
+    ],
+    "uncertainties": []
+  }
+}

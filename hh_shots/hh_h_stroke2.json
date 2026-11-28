@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "d842a8e8-f25b-4085-a391-e9a403106ecd",
+    "createdAt": "2026-11-28T09:24:39.421Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "hh_shots/hh_h_stroke2.jpeg",
+      "sha256": "08dbc42f7d8495c0d021d30be991ceaac3deab1a027e70eea17cd3ab4618be29"
+    },
+    "requirements": {
+      "text": "这是图片编辑器（房主端，协同房间）的截图，画布上显示兔子照片。请精确回答：1) 兔子照片上是否画了一条手绘的彩色笔迹/曲线（大约从图片左中到右下的斜线）？笔迹是什么颜色？2) 顶部是否显示\"退出协同\"按钮和成员徽章（房主/画友）？3) 除了照片本身，画布上有没有其他新绘制的标记？",
+      "sha256": "055bd57344fd885709c1e6e73016946395ee53d64623c4e789015cd9f2a4ea6a"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "顶部导航栏",
+        "visual_evidence": "屏幕顶部包含应用标题'鸿绘'、'退出协同'按钮、'分享'、'打开'及'保存图片'按钮的区域。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.95,
+            "reason": "用于水平排列标题和多个操作按钮。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "用于实现'退出协同'、'分享'、'打开'、'保存图片'等交互功能。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "状态指示器",
+        "visual_evidence": "导航栏下方显示房间IP地址，以及带有红/蓝圆点的'房主'和'画友'标签。",
+        "component_candidates": [
+          {
+            "name": "Badge",
+            "confidence": 0.85,
+            "reason": "用于显示带有状态点（红/蓝圆点）的角色标签。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示房间号和角色名称。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "画布区域",
+        "visual_evidence": "屏幕中央显示兔子照片，且照片上叠加了一条红色的手绘直线。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.95,
+            "reason": "用于展示底层的兔子照片。"
+          },
+          {
+            "name": "Canvas",
+            "confidence": 0.9,
+            "reason": "用于在图片上层进行手绘涂鸦（如红线）和协同绘制。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "底部工具栏",
+        "visual_evidence": "屏幕底部包含两排功能按钮，如'撤销'、'重做'、'旋转'、'画笔'、'橡皮'等。",
+        "component_candidates": [
+          {
+            "name": "Column",
+            "confidence": 0.9,
+            "reason": "用于垂直排列多行工具按钮组。"
+          },
+          {
+            "name": "Flex",
+            "confidence": 0.9,
+            "reason": "用于在一行内自适应排列多个工具按钮（如'撤销'、'重做'等）。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于实现具体的编辑工具选择功能。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "状态文本",
+        "visual_evidence": "底部工具栏上方显示'100%'和'协同编辑中'的文本提示。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示缩放比例和当前编辑状态。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面采用深色模式（Dark Mode）设计。",
+      "布局结构清晰，分为顶部操作区、中间内容展示区（画布）和底部工具控制区。"
+    ],
+    "uncertainties": []
+  }
+}
