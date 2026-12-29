@@ -42,20 +42,23 @@ export class ShareHelper {
    */
   static async sharePixelMap(context: common.UIAbilityContext, pm: image.PixelMap, title: string): Promise<void> {
     // 1. 打包为 JPEG 写入应用沙箱
-    const packer: image.ImagePacker = image.createImagePacker();
     const filePath: string = context.filesDir + '/honghui_share_' + Date.now().toString() + '.jpg';
-    const file: fileIo.File = fileIo.openSync(filePath,
+    const file: fileIo.File = await fileIo.open(filePath,
       fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE | fileIo.OpenMode.TRUNC);
     try {
-      await packer.packToFile(pm, file.fd, { format: 'image/jpeg', quality: 92 });
-      hilog.info(HH_DOMAIN, HH_TAG, 'share packed: %{public}s', filePath);
-    } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.error(HH_DOMAIN, HH_TAG, 'packToFile fail: %{public}s', e.message);
-      throw new Error('导出分享图片失败：' + e.message);
+      const packer: image.ImagePacker = image.createImagePacker();
+      try {
+        await packer.packToFile(pm, file.fd, { format: 'image/jpeg', quality: 92 });
+        hilog.info(HH_DOMAIN, HH_TAG, 'share packed: %{public}s', filePath);
+      } catch (err) {
+        const e: BusinessError = err as BusinessError;
+        hilog.error(HH_DOMAIN, HH_TAG, 'packToFile fail: %{public}s', e.message);
+        throw new Error('导出分享图片失败：' + e.message);
+      } finally {
+        await packer.release();
+      }
     } finally {
-      packer.release();
-      fileIo.closeSync(file);
+      await fileIo.close(file);
     }
     // 2. 构造分享数据并拉起系统分享面板
     // 沙箱文件必须用 fileUri.getUriFromPath 生成合法跨应用 URI（手拼 file:// 会导致 1003703001 解析失败）

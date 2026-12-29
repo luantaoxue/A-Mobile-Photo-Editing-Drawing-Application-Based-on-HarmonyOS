@@ -329,19 +329,18 @@ export class EditorEngine {
    */
   async loadImage(uri: string): Promise<void> {
     hilog.info(HH_DOMAIN, HH_TAG, 'loadImage start, uri=%{public}s', uri);
-    const file: fileIo.File = fileIo.openSync(uri, fileIo.OpenMode.READ_ONLY);
-    hilog.info(HH_DOMAIN, HH_TAG, 'openSync ok, fd=%{public}d', file.fd);
-    let src: image.ImageSource | undefined = undefined;
+    const file: fileIo.File = await fileIo.open(uri, fileIo.OpenMode.READ_ONLY);
     try {
-      src = image.createImageSource(file.fd);
-      hilog.info(HH_DOMAIN, HH_TAG, 'createImageSource(fd) ok');
-      await this.decodeAndInstall(src);
-    } finally {
-      // 无论成败都释放图片源与文件句柄
-      if (src !== undefined) {
+      hilog.info(HH_DOMAIN, HH_TAG, 'open ok, fd=%{public}d', file.fd);
+      const src: image.ImageSource = image.createImageSource(file.fd);
+      try {
+        hilog.info(HH_DOMAIN, HH_TAG, 'createImageSource(fd) ok');
+        await this.decodeAndInstall(src);
+      } finally {
         await src.release();
       }
-      fileIo.closeSync(file);
+    } finally {
+      await fileIo.close(file);
     }
   }
 

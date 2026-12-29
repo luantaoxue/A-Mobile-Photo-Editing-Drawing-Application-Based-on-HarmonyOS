@@ -679,30 +679,36 @@ struct Index {
     try {
       hilog.info(HH_DOMAIN, HH_TAG, 'doSave start');
       const pm: image.PixelMap = await this.engine.renderExportPM();
-      hilog.info(HH_DOMAIN, HH_TAG, 'export pm ok');
-      const context = this.getUIContext().getHostContext();
-      if (context === undefined) {
-        hilog.error(HH_DOMAIN, HH_TAG, 'doSave: context undefined');
-        this.toast('保存失败：无法获取上下文');
-        return;
-      }
-      const helper: photoAccessHelper.PhotoAccessHelper = photoAccessHelper.getPhotoAccessHelper(context);
-      // 在图库创建 JPEG 资产，返回可写的文件 URI
-      const uri: string = await helper.createAsset(photoAccessHelper.PhotoType.IMAGE, 'jpeg');
-      hilog.info(HH_DOMAIN, HH_TAG, 'createAsset ok, uri=%{public}s', uri);
-      const file: fileIo.File = fileIo.openSync(uri, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
-      hilog.info(HH_DOMAIN, HH_TAG, 'openSync ok, fd=%{public}d', file.fd);
-      const packer: image.ImagePacker = image.createImagePacker();
       try {
-        // 以 JPEG 95% 质量打包像素图并写入图库文件
-        await packer.packToFile(pm, file.fd, { format: 'image/jpeg', quality: 95 });
-        hilog.info(HH_DOMAIN, HH_TAG, 'packToFile ok');
-        this.hintMsg = '已保存到图库';
-        this.toast('已保存到图库');
+        hilog.info(HH_DOMAIN, HH_TAG, 'export pm ok');
+        const context = this.getUIContext().getHostContext();
+        if (context === undefined) {
+          hilog.error(HH_DOMAIN, HH_TAG, 'doSave: context undefined');
+          this.toast('保存失败：无法获取上下文');
+          return;
+        }
+        const helper: photoAccessHelper.PhotoAccessHelper = photoAccessHelper.getPhotoAccessHelper(context);
+        // 在图库创建 JPEG 资产，返回可写的文件 URI
+        const uri: string = await helper.createAsset(photoAccessHelper.PhotoType.IMAGE, 'jpeg');
+        hilog.info(HH_DOMAIN, HH_TAG, 'createAsset ok, uri=%{public}s', uri);
+        const file: fileIo.File = await fileIo.open(uri, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
+        try {
+          hilog.info(HH_DOMAIN, HH_TAG, 'open ok, fd=%{public}d', file.fd);
+          const packer: image.ImagePacker = image.createImagePacker();
+          try {
+            await packer.packToFile(pm, file.fd, { format: 'image/jpeg', quality: 95 });
+            hilog.info(HH_DOMAIN, HH_TAG, 'packToFile ok');
+          } finally {
+            await packer.release();
+          }
+        } finally {
+          await fileIo.close(file);
+        }
       } finally {
-        fileIo.closeSync(file);
-        packer.release();
+        await pm.release();
       }
+      this.hintMsg = '已保存到图库';
+      this.toast('已保存到图库');
     } catch (error) {
       const err: BusinessError = error as BusinessError;
       hilog.error(HH_DOMAIN, HH_TAG, 'doSave failed, code=%{public}d, name=%{public}s, msg=%{public}s',
@@ -735,8 +741,11 @@ struct Index {
         return;
       }
       const pm: image.PixelMap = await this.engine.renderExportPM();
-      await ShareHelper.sharePixelMap(hostCtx as common.UIAbilityContext, pm, '鸿绘作品');
-      pm.release();
+      try {
+        await ShareHelper.sharePixelMap(hostCtx as common.UIAbilityContext, pm, '鸿绘作品');
+      } finally {
+        await pm.release();
+      }
       this.hintMsg = '已拉起分享面板';
     } catch (error) {
       const err: BusinessError = error as BusinessError;
